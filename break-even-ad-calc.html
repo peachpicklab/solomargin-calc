@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>디지털 상품 광고비 손익분기점(BEP)·ROAS 계산기 | 솔로마진 계산기</title>
+  <meta name="description" content="플랫폼 수수료와 환불률을 뺀 건당 실수령액으로 광고비 손익분기 판매 건수, 필요 클릭수, 최대 허용 CPC, 최소 ROAS를 계산하세요.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0e6b5a">
+
+  <!-- SEO / Open Graph — 배포 후 https://peachpicklab.github.io/solomargin-calc을 실제 도메인으로 치환 (scripts/set_site_url.py) -->
+  <link rel="canonical" href="https://peachpicklab.github.io/solomargin-calc/break-even-ad-calc">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="솔로마진 계산기 (SoloMargin Calc)">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="디지털 상품 광고비 손익분기점(BEP)·ROAS 계산기">
+  <meta property="og:description" content="플랫폼 수수료와 환불률을 뺀 건당 실수령액으로 광고비 손익분기 판매 건수, 필요 클릭수, 최대 허용 CPC, 최소 ROAS를 계산하세요.">
+  <meta property="og:url" content="https://peachpicklab.github.io/solomargin-calc/break-even-ad-calc">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="디지털 상품 광고비 손익분기점(BEP) 계산기">
+  <meta name="twitter:description" content="실수령 단가 기준 BEP 판매 건수 · 필요 클릭수 · 허용 CPC · 최소 ROAS.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e6b5a'/%3E%3Crect x='16' y='34' width='8' height='16' rx='2' fill='%23fff'/%3E%3Crect x='28' y='24' width='8' height='26' rx='2' fill='%23fff'/%3E%3Crect x='40' y='14' width='8' height='36' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "디지털 상품 광고비 손익분기점(BEP) 계산기",
+        "url": "https://peachpicklab.github.io/solomargin-calc/break-even-ad-calc",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko-KR",
+        "browserRequirements": "HTML5 + JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "description": "플랫폼 수수료·고정 수수료·환불률을 반영한 건당 실수령액으로 광고비 손익분기 판매 건수, 필요 클릭수, 허용 최대 CPC, 최소 목표 ROAS를 계산하는 무료 계산기.",
+        "featureList": "플랫폼 수수료 프리셋(네이버 프리미엄 10.64%, Gumroad Discover 30%, 직접 입력), 환불률 반영, 전환율 1·2·3·5% 시나리오 비교"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "왜 ROAS 100%가 손익분기점이 아닌가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "플랫폼 수수료와 결제비가 차감되므로 최소 손익분기 ROAS는 항상 100%보다 높습니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "전환율을 모르면 얼마로 입력하면 좋을까요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "과대 추정을 피하기 위해 초기 테스트는 1%~2%로 보수적으로 입력하는 편이 안전합니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "환불률은 꼭 넣어야 하나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "필수는 아니지만 환불 보류 기간이 있는 플랫폼에서는 3~5%를 넣어 여유를 두는 것이 좋습니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "최대 허용 CPC를 넘기면 어떻게 되나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "현재 전환율 기준으로는 클릭을 살수록 광고비 대비 실수령액이 줄어 적자가 발생합니다." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="솔로마진 계산기 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="13" width="4" height="7" rx="1" fill="#fff"/><rect x="10" y="9" width="4" height="11" rx="1" fill="#fff"/><rect x="16" y="4" width="4" height="16" rx="1" fill="#fff"/></svg>
+        </span>
+        <span class="brand-text">솔로마진 계산기<small>SoloMargin Calc</small></span>
+      </a>
+      <nav class="site-nav" aria-label="계산기 메뉴">
+        <a href="digital-platform-net.html">플랫폼 실수령액</a>
+        <a href="korea-tax-threshold.html">3.3% · 간이과세</a>
+        <a href="break-even-ad-calc.html" aria-current="page">광고비 BEP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a>
+        <span aria-hidden="true">›</span>
+        <span>광고비 손익분기점(BEP)</span>
+      </nav>
+
+      <div class="page-head">
+        <p class="eyebrow">무료 계산기 · 기준일 2026-12-27</p>
+        <h1>디지털 상품 광고비 손익분기점(BEP) 계산기</h1>
+        <p class="lead">플랫폼 수수료를 무시하고 판매가 기준으로 ROAS 100%를 목표 삼으면 광고를 돌릴수록 적자가 납니다. 판매가, 플랫폼 수수료, 예상 환불률, 광고비와 전환율을 입력해 실제 본전이 되는 판매 건수와 허용 최대 CPC를 미리 확인해 보세요.</p>
+      </div>
+
+      <!-- =========================================================
+           [ADSENSE SLOT - 계산기 상단] 애드센스 승인 후 아래 주석을 해제하고
+           ca-pub-XXXXXXXXXXXXXXXX / data-ad-slot 값을 본인 값으로 바꾸세요.
+      <div class="ad-slot">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+      ========================================================= -->
+
+      <div class="calc-layout">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <h2 id="form-title" class="panel-title">조건 입력</h2>
+          <form id="calc-form" novalidate autocomplete="off">
+            <div class="field">
+              <label for="price">디지털 상품 판매가 (원)</label>
+              <input id="price" name="price" type="number" inputmode="decimal" step="100" min="100" max="10000000" value="20000" required>
+              <span class="hint">100원 ~ 10,000,000원</span>
+              <p class="field-error" id="err-price" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="platformPreset">플랫폼 수수료 프리셋</label>
+              <select id="platformPreset" name="platformPreset">
+                <option value="naver_premium" selected>네이버 프리미엄콘텐츠 — 10.64%</option>
+                <option value="gumroad_discover">Gumroad Discover — 30%</option>
+                <option value="custom">직접 입력</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="feePct">수수료율 (%)</label>
+              <input id="feePct" name="feePct" type="number" inputmode="decimal" step="0.01" min="0" max="80" value="10.64" disabled>
+              <span class="hint">프리셋을 고르면 자동 입력됩니다. 직접 입력을 선택하면 수정할 수 있습니다. (0~80%)</span>
+              <p class="field-error" id="err-feePct" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="feeFixed">건당 고정 수수료 (원)</label>
+              <input id="feeFixed" name="feeFixed" type="number" inputmode="decimal" step="100" min="0" max="50000" value="0" disabled>
+              <span class="hint">Gumroad의 $0.50+$0.30처럼 건당 붙는 비용을 원화로 환산해 넣으세요. (0~50,000원, 직접 입력 시)</span>
+              <p class="field-error" id="err-feeFixed" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="refundPct">예상 환불률 (%)</label>
+              <input id="refundPct" name="refundPct" type="number" inputmode="decimal" step="0.5" min="0" max="50" value="0">
+              <span class="hint">환불 보류 기간이 있는 플랫폼은 3~5%를 넣으면 보수적으로 계산됩니다.</span>
+              <p class="field-error" id="err-refundPct" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="adBudget">총 광고비 (원)</label>
+              <input id="adBudget" name="adBudget" type="number" inputmode="decimal" step="10000" min="1000" max="100000000" value="300000" required>
+              <span class="hint">1,000원 ~ 100,000,000원</span>
+              <p class="field-error" id="err-adBudget" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="cvrPct">예상 전환율 (%)</label>
+              <input id="cvrPct" name="cvrPct" type="number" inputmode="decimal" step="0.1" min="0.1" max="50" value="2.0" required>
+              <span class="hint">광고 클릭이 구매로 이어지는 비율. 초기에는 1~2%로 보수적으로 입력하세요. (0.1~50%)</span>
+              <p class="field-error" id="err-cvrPct" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <h2 id="result-title" class="panel-title">손익분기 결과</h2>
+          <p class="result-input" id="result-input"></p>
+          <div id="result-error" class="alert alert-danger" role="alert" hidden></div>
+          <div id="result-warnings" class="alerts" hidden></div>
+          <div id="result-body" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <!-- =========================================================
+           [ADSENSE SLOT - 계산기 아래] 애드센스 승인 후 아래 주석을 해제하고
+           ca-pub-XXXXXXXXXXXXXXXX / data-ad-slot 값을 본인 값으로 바꾸세요.
+      <div class="ad-slot">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+      ========================================================= -->
+
+      <section class="content-section" aria-labelledby="howto-title">
+        <h2 id="howto-title">사용 방법</h2>
+        <ol>
+          <li>디지털 상품 판매가(원)를 입력합니다.</li>
+          <li>플랫폼 프리셋을 선택하거나 수수료율(%)과 고정 수수료(원)를 직접 입력합니다.</li>
+          <li>예상 환불률(%), 총 광고비(원), 예상 전환율(%)을 입력합니다.</li>
+          <li>손익분기 판매 건수, 최소 목표 ROAS, 허용 최대 CPC를 확인합니다.</li>
+          <li>하단 전환율 시나리오 표(1~5%)로 보수적 예산 한도를 점검합니다.</li>
+        </ol>
+      </section>
+
+      <section class="content-section" aria-labelledby="example-title">
+        <h2 id="example-title">계산 예시</h2>
+        <p>20,000원 상품(네이버 프리미엄 10.64% 차감, 실수령 17,872원)에 광고비 300,000원, 전환율 2%를 가정하면 손익분기점은 17건(850클릭), 최대 허용 CPC는 357원, 최소 목표 ROAS는 111.9%입니다.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>예상 전환율</th><th>1건 판매 필요 클릭</th><th>손익분기 필요 클릭 (17건)</th><th>허용 최대 CPC</th><th>30만 원으로 허용 CPC까지 살 수 있는 클릭</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1.0%</td><td>100클릭</td><td>1,700클릭</td><td class="pos">178원</td><td>1,685클릭</td></tr>
+              <tr><td>2.0%</td><td>50클릭</td><td>850클릭</td><td class="pos">357원</td><td>840클릭</td></tr>
+              <tr><td>3.0%</td><td>34클릭</td><td>567클릭</td><td class="pos">536원</td><td>559클릭</td></tr>
+              <tr><td>5.0%</td><td>20클릭</td><td>340클릭</td><td class="pos">893원</td><td>335클릭</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">건당 실수령액 17,872원 기준 · 허용 최대 CPC는 건당 실수령액 × 전환율의 내림값(보수적 기준), 마지막 열은 300,000원 ÷ 허용 최대 CPC의 내림값입니다.</p>
+      </section>
+
+      <section class="content-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+
+        <div class="faq-item">
+          <h3>왜 ROAS 100%가 손익분기점이 아닌가요?</h3>
+          <p>플랫폼 수수료와 결제비가 차감되므로 최소 손익분기 ROAS는 항상 100%보다 높습니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>전환율을 모르면 얼마로 입력하면 좋을까요?</h3>
+          <p>과대 추정을 피하기 위해 초기 테스트는 1%~2%로 보수적으로 입력하는 편이 안전합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>환불률은 꼭 넣어야 하나요?</h3>
+          <p>필수는 아니지만 환불 보류 기간이 있는 플랫폼에서는 3~5%를 넣어 여유를 두는 것이 좋습니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>최대 허용 CPC를 넘기면 어떻게 되나요?</h3>
+          <p>현재 전환율 기준으로는 클릭을 살수록 광고비 대비 실수령액이 줄어 적자가 발생합니다.</p>
+        </div>
+      </section>
+
+      <section class="content-section sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">출처 및 기준 (확인일 2026-12-27)</h2>
+        <ul>
+          <li><a href="https://help.naver.com/service/24543/contents/14227?lang=ko" target="_blank" rel="noopener">네이버 프리미엄콘텐츠 고객센터 — 서비스 이용 수수료</a> : 플랫폼 8% + 네이버페이 2.4%(부가세 포함 약 10.64%)</li>
+          <li><a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener">Gumroad Help Center — Gumroad's fees</a> : 직접 10%+$0.50+결제비, Discover 30%</li>
+          <li><a href="https://www.notion.com/help/selling-on-marketplace" target="_blank" rel="noopener">Notion Help — Sell templates on Marketplace</a> : 거래 수수료 8%+$0.40 및 환전 추가 비용</li>
+        </ul>
+        <div class="disclaimer-box">
+          기준일: 2026-12-27 · 가정치(전환율·환불률) 기반의 참고용 시뮬레이션이며 실제 광고 성과나 수익을 보장하지 않습니다. 세무·법률 자문이 아닙니다.
+        </div>
+      </section>
+
+      <nav class="related" aria-label="관련 계산기와 글">
+        <div class="related-grid">
+          <a class="related-card" href="digital-platform-net.html">
+            <span class="tag">계산기 1</span>
+            <span class="title">디지털 플랫폼 실수령액 비교</span>
+            <span class="desc">플랫폼별 건당 실수령액을 먼저 확인하세요</span>
+          </a>
+          <a class="related-card" href="korea-tax-threshold.html">
+            <span class="tag">계산기 2</span>
+            <span class="title">3.3% 원천징수 · 간이과세 구간 체크</span>
+            <span class="desc">세전↔세후 역산과 연 매출 구간 판정</span>
+          </a>
+          <a class="related-card" href="index.html">
+            <span class="tag">허브</span>
+            <span class="title">계산기 3종 한눈에 보기</span>
+            <span class="desc">기준 수치 요약과 운영 안내</span>
+          </a>
+        </div>
+
+        <div data-related-blog-block style="margin-top:14px">
+          <h2 style="font-size:1rem">솔로수익노트 관련 글</h2>
+          <ul class="related-list" data-related-blog-list>
+            <li><a href="{{POST_URL:3}}">디지털 상품 광고비 손익분기점(BEP) 계산법 — 수수료 반영 역산 예시</a></li>
+            <li><a href="{{POST_URL:1}}">2026 검로드(Gumroad) 수수료와 한국 원화 실수령액 완전 계산표</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="index.html">홈</a>
+        <a href="digital-platform-net.html">플랫폼 실수령액 비교</a>
+        <a href="korea-tax-threshold.html">3.3% · 간이과세 구간</a>
+        <a href="break-even-ad-calc.html">광고비 손익분기점</a>
+      </nav>
+      <p class="footer-note"><strong>솔로마진 계산기 (SoloMargin Calc)</strong> · 기준일 2026-12-27 · 모든 계산은 방문자의 브라우저에서만 실행되며 입력값을 서버로 전송하지 않습니다.</p>
+      <p class="footer-note">본 사이트의 계산 결과는 일반 참고 정보이며 세무·법률 자문이 아닙니다. © 2026 SoloMargin Calc</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/break-even-ad-calc.js"></script>
+</body>
+</html>

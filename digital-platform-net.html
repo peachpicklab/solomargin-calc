@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>디지털 플랫폼 실수령액 비교 계산기 (검로드·KDP·네이버·노션) | 솔로마진 계산기</title>
+  <meta name="description" content="Gumroad·Amazon KDP·Google Play Books·네이버 프리미엄콘텐츠·Notion 마켓 수수료를 반영한 실수령액을 환율·용량 기준으로 한 번에 비교하세요.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0e6b5a">
+
+  <!-- SEO / Open Graph — 배포 후 https://peachpicklab.github.io/solomargin-calc을 실제 도메인으로 치환 (scripts/set_site_url.py) -->
+  <link rel="canonical" href="https://peachpicklab.github.io/solomargin-calc/digital-platform-net">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="솔로마진 계산기 (SoloMargin Calc)">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="디지털 플랫폼 실수령액 비교 계산기 (검로드·KDP·네이버·노션)">
+  <meta property="og:description" content="Gumroad·Amazon KDP·Google Play Books·네이버 프리미엄콘텐츠·Notion 마켓 수수료를 반영한 실수령액을 환율·용량 기준으로 한 번에 비교하세요.">
+  <meta property="og:url" content="https://peachpicklab.github.io/solomargin-calc/digital-platform-net">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="디지털 플랫폼 실수령액 비교 계산기">
+  <meta name="twitter:description" content="검로드·KDP·Play Books·네이버 프리미엄·노션 실수령액을 높은 순으로 비교.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e6b5a'/%3E%3Crect x='16' y='34' width='8' height='16' rx='2' fill='%23fff'/%3E%3Crect x='28' y='24' width='8' height='26' rx='2' fill='%23fff'/%3E%3Crect x='40' y='14' width='8' height='36' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "디지털 플랫폼 실수령액 비교 계산기",
+        "url": "https://peachpicklab.github.io/solomargin-calc/digital-platform-net",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko-KR",
+        "browserRequirements": "HTML5 + JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "description": "Gumroad 직접·Discover, Amazon KDP, Google Play Books, 네이버 프리미엄콘텐츠, Notion Marketplace 6개 판매 경로의 실수령액을 환율·파일 용량 기준으로 비교하는 무료 계산기.",
+        "featureList": "실수령액 높은 순 정렬, USD/KRW 환율 직접 입력, KDP 배달비($0.15/MB) 반영, Play Books 국가군(70%/52%) 선택, Notion 환전 수수료(+1%) 토글"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "검로드 직접 판매와 Discover 판매 수수료 차이는 얼마인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "직접 판매는 10%+$0.50에 카드 처리비(2.9%+$0.30)가 추가되며, Discover는 결제비 포함 30% 일괄 차감됩니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "아마존 KDP 70% 로열티는 어떤 가격대에서 적용되나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "2026년 7월 기준 Amazon.com에서 $2.99~$12.99 사이 eBook에 70%가 적용되며 MB당 $0.15 배달비를 뺍니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "구글 플레이 북스는 왜 한국 판매분이 52%인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "구글은 주요 60개국에 70%를, 한국·일본·인도·대만 등 아시아 11개국 판매분에 52% 배분율을 적용합니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "네이버 프리미엄콘텐츠 실수령액 계산 기준은 무엇인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "플랫폼 수수료 8%(부가세 포함)와 네이버페이 결제 수수료 2.4%(부가세 포함 2.64%)를 합한 약 10.64%를 차감합니다." }
+          },
+          {
+            "@type": "Question",
+            "name": "환율 입력값은 자동 갱신되나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "아니요. 환율은 수시로 바뀌므로 기본 참고값을 직접 현재 환율로 수정해 계산해야 합니다." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="솔로마진 계산기 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="13" width="4" height="7" rx="1" fill="#fff"/><rect x="10" y="9" width="4" height="11" rx="1" fill="#fff"/><rect x="16" y="4" width="4" height="16" rx="1" fill="#fff"/></svg>
+        </span>
+        <span class="brand-text">솔로마진 계산기<small>SoloMargin Calc</small></span>
+      </a>
+      <nav class="site-nav" aria-label="계산기 메뉴">
+        <a href="digital-platform-net.html" aria-current="page">플랫폼 실수령액</a>
+        <a href="korea-tax-threshold.html">3.3% · 간이과세</a>
+        <a href="break-even-ad-calc.html">광고비 BEP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a>
+        <span aria-hidden="true">›</span>
+        <span>디지털 플랫폼 실수령액 비교</span>
+      </nav>
+
+      <div class="page-head">
+        <p class="eyebrow">무료 계산기 · 기준일 2026-12-27</p>
+        <h1>디지털 플랫폼 실수령액 비교 계산기</h1>
+        <p class="lead">전자책·PDF·노션 템플릿을 판매할 때 명목 판매가가 같아도 플랫폼마다 수수료·결제비·파일 배달비·환전 비용 때문에 통장에 남는 돈은 크게 다릅니다. 판매가와 실제 적용 환율, 파일 용량(MB)을 입력해 5개 주요 플랫폼(6개 판매 경로)의 실수령액을 높은 순으로 비교해 보세요.</p>
+      </div>
+
+      <!-- =========================================================
+           [ADSENSE SLOT - 계산기 상단] 애드센스 승인 후 아래 주석을 해제하고
+           ca-pub-XXXXXXXXXXXXXXXX / data-ad-slot 값을 본인 값으로 바꾸세요.
+      <div class="ad-slot">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+      ========================================================= -->
+
+      <div class="calc-layout">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <h2 id="form-title" class="panel-title">조건 입력</h2>
+          <form id="calc-form" novalidate autocomplete="off">
+            <div class="field">
+              <label for="price">판매가</label>
+              <div class="input-row">
+                <input id="price" name="price" type="number" inputmode="decimal" step="any" min="0.01" value="25" required>
+                <select id="currency" name="currency" aria-label="판매 통화">
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="KRW">KRW (원)</option>
+                </select>
+              </div>
+              <span class="hint">통화를 KRW로 바꾸면 원화 판매가를 그대로 입력할 수 있습니다.</span>
+              <p class="field-error" id="err-price" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="fxRate">적용 환율 (원 / USD)</label>
+              <input id="fxRate" name="fxRate" type="number" inputmode="decimal" step="10" min="500" max="3000" value="1400" required>
+              <span class="hint">참고용 기본값(1,400원)입니다. 실제 환율로 수정하세요. · 범위 500~3,000</span>
+              <p class="field-error" id="err-fxRate" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="fileSizeMb">전자책 파일 용량 (MB, 선택)</label>
+              <input id="fileSizeMb" name="fileSizeMb" type="number" inputmode="decimal" step="0.1" min="0" max="650" value="2">
+              <span class="hint">Amazon KDP 70% 구간에서 배달비 $0.15 × MB를 차감합니다. KDP를 쓰지 않아도 2MB 기준으로 계산됩니다.</span>
+              <p class="field-error" id="err-fileSizeMb" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="playBooksRegion">Google Play Books 독자 국가군</label>
+              <select id="playBooksRegion" name="playBooksRegion">
+                <option value="global_70" selected>주요 60개국 이상 — 70%</option>
+                <option value="asia_52">한국 등 아시아 11개국 — 52%</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="switch" for="notionFxApplied">
+                <input type="checkbox" id="notionFxApplied" name="notionFxApplied" checked>
+                <span class="track" aria-hidden="true"></span>
+                <span>Notion 환전 수수료 +1% 포함</span>
+              </label>
+              <span class="hint">Notion Marketplace는 미국 외 통화로 정산받을 때 환전 수수료 1%가 추가됩니다. (2차 출처 기반 · 공식 약관 재확인 권장)</span>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <h2 id="result-title" class="panel-title">실수령액 순위</h2>
+          <p class="result-input" id="result-input"></p>
+          <div id="result-error" class="alert alert-danger" role="alert" hidden></div>
+          <div id="result-warnings" class="alerts" hidden></div>
+          <div id="result-body" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <!-- =========================================================
+           [ADSENSE SLOT - 계산기 아래] 애드센스 승인 후 아래 주석을 해제하고
+           ca-pub-XXXXXXXXXXXXXXXX / data-ad-slot 값을 본인 값으로 바꾸세요.
+      <div class="ad-slot">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+      ========================================================= -->
+
+      <section class="content-section" aria-labelledby="howto-title">
+        <h2 id="howto-title">사용 방법</h2>
+        <ol>
+          <li>판매가와 판매 통화(USD 또는 KRW)를 입력합니다.</li>
+          <li>적용할 환율(원/USD)을 현재 환율 기준으로 직접 수정합니다.</li>
+          <li>전자책을 Amazon KDP로 판매한다면 파일 용량(MB)을 입력해 배달비($0.15/MB)를 반영합니다.</li>
+          <li>Google Play Books 독자 국가군(주요국 70% vs 한국 등 아시아 11개국 52%)을 선택합니다.</li>
+          <li>실수령액 순위 표에서 1위와 최하위 플랫폼의 건당 수익 차이를 확인합니다.</li>
+        </ol>
+        <p>입력값은 주소창의 쿼리(?price=25&amp;fx=1400…)에 자동으로 저장됩니다. 계산 결과를 공유하거나 나중에 그대로 다시 열 수 있습니다.</p>
+      </section>
+
+      <section class="content-section" aria-labelledby="example-title">
+        <h2 id="example-title">계산 예시</h2>
+        <p>$25 전자책(파일 2MB, 환율 1,400원 가정)을 판매할 때 실수령액은 이렇게 나뉩니다.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>순위 · 경로</th><th>실수령액 (USD)</th><th>원화 환산</th><th>실수령률</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Notion Marketplace (환전 +1% 포함)</td><td>$22.35</td><td>31,290원</td><td class="pos">89.4%</td></tr>
+              <tr><td>2. 네이버 프리미엄콘텐츠</td><td>$22.34</td><td>31,276원</td><td>89.4%</td></tr>
+              <tr><td>3. Gumroad 직접 링크</td><td>$20.97</td><td>29,358원</td><td>83.9%</td></tr>
+              <tr><td>4. Gumroad Discover</td><td>$17.50</td><td>24,500원</td><td>70.0%</td></tr>
+              <tr><td>5. Google Play Books (주요국 70%)</td><td>$17.50</td><td>24,500원</td><td>70.0%</td></tr>
+              <tr><td>6. Amazon KDP (eBook, 35% 구간)</td><td>$8.75</td><td>12,250원</td><td>35.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">$25는 KDP 70% 로열티 구간($2.99~$12.99)을 넘기 때문에 35%가 적용됩니다. 같은 $25라도 1위와 6위의 차이는 건당 19,040원(54.4%p)입니다.</p>
+      </section>
+
+      <section class="content-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+
+        <div class="faq-item">
+          <h3>검로드 직접 판매와 Discover 판매 수수료 차이는 얼마인가요?</h3>
+          <p>직접 판매는 10%+$0.50에 카드 처리비(2.9%+$0.30)가 추가되며, Discover는 결제비 포함 30% 일괄 차감됩니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>아마존 KDP 70% 로열티는 어떤 가격대에서 적용되나요?</h3>
+          <p>2026년 7월 기준 Amazon.com에서 $2.99~$12.99 사이 eBook에 70%가 적용되며 MB당 $0.15 배달비를 뺍니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>구글 플레이 북스는 왜 한국 판매분이 52%인가요?</h3>
+          <p>구글은 주요 60개국에 70%를, 한국·일본·인도·대만 등 아시아 11개국 판매분에 52% 배분율을 적용합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>네이버 프리미엄콘텐츠 실수령액 계산 기준은 무엇인가요?</h3>
+          <p>플랫폼 수수료 8%(부가세 포함)와 네이버페이 결제 수수료 2.4%(부가세 포함 2.64%)를 합한 약 10.64%를 차감합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>환율 입력값은 자동 갱신되나요?</h3>
+          <p>아니요. 환율은 수시로 바뀌므로 기본 참고값을 직접 현재 환율로 수정해 계산해야 합니다.</p>
+        </div>
+      </section>
+
+      <section class="content-section sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">출처 및 기준 (확인일 2026-12-27)</h2>
+        <ul>
+          <li><a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener">Gumroad Help Center — Gumroad's fees</a> : 직접 10%+$0.50, Discover 30%, 카드 처리비 별도</li>
+          <li><a href="https://gumroad.com/help/article/13-getting-paid" target="_blank" rel="noopener">Gumroad Help Center — Getting paid by Gumroad</a> : 한국 은행 KRW 직접 정산, 최소 지급액 40,000원</li>
+          <li><a href="https://www.tagada.io/processors/gumroad/fees" target="_blank" rel="noopener">Tagada — Gumroad Fees 2026</a> : 카드 처리비 2.9%+$0.30 기준 대조</li>
+          <li><a href="https://kdp.amazon.com/help/topic/G200634560" target="_blank" rel="noopener">Amazon KDP eBook List Price Requirements</a> : 70% 구간 $2.99~$12.99, 배달비 $0.15/MB</li>
+          <li><a href="https://www.kdpeasy.com/guides/2026-kdp-royalty-rates" target="_blank" rel="noopener">KDPEasy — KDP Royalty Rates 2026</a> : 2026년 7월 70% 상한 상향 정리</li>
+          <li><a href="https://support.google.com/books/partner/answer/9331459?hl=en" target="_blank" rel="noopener">Google Play Books Revenue Split FAQs</a> : 주요국 70%, 아시아 11개국 52%</li>
+          <li><a href="https://help.naver.com/service/24543/contents/14227?lang=ko" target="_blank" rel="noopener">네이버 프리미엄콘텐츠 고객센터 — 서비스 이용 수수료</a> : 플랫폼 8% + 네이버페이 2.4% (약 10.64%)</li>
+          <li><a href="https://www.notion.com/help/selling-on-marketplace" target="_blank" rel="noopener">Notion Help — Sell templates on Marketplace</a> : 한국 최소 지급액 40,000원, 14일 환불 보류</li>
+          <li><a href="https://eden.so/blog/how-to-sell-notion-templates/" target="_blank" rel="noopener">Eden — How to sell Notion templates 2026</a> : 거래 수수료 8%+$0.40, 환전 +1% (2차 출처 · 공식 약관 재확인 권장)</li>
+        </ul>
+        <div class="disclaimer-box">
+          기준일: 2026-12-27 · 참고용 추정 계산치이며 실제 환율·결제수단·세금(W-8BEN 등)·약관 변경에 따라 입금액이 달라질 수 있습니다. 세무·법률 자문이 아닙니다. Notion Marketplace 수수료(8% + $0.40, 환전 +1%)는 2차 가이드 출처 기반으로 공식 약관 재확인을 권장합니다.
+        </div>
+      </section>
+
+      <nav class="related" aria-label="관련 계산기와 글">
+        <div class="related-grid">
+          <a class="related-card" href="korea-tax-threshold.html">
+            <span class="tag">계산기 2</span>
+            <span class="title">3.3% 원천징수 · 간이과세 구간 체크</span>
+            <span class="desc">플랫폼 수익을 받을 때 떼는 세금 확인</span>
+          </a>
+          <a class="related-card" href="break-even-ad-calc.html">
+            <span class="tag">계산기 3</span>
+            <span class="title">광고비 손익분기점(BEP) 계산기</span>
+            <span class="desc">실수령 단가 기준 본전 판매 건수·ROAS</span>
+          </a>
+          <a class="related-card" href="index.html">
+            <span class="tag">허브</span>
+            <span class="title">계산기 3종 한눈에 보기</span>
+            <span class="desc">기준 수치 요약과 운영 안내</span>
+          </a>
+        </div>
+
+        <div data-related-blog-block style="margin-top:14px">
+          <h2 style="font-size:1rem">솔로수익노트 관련 글</h2>
+          <ul class="related-list" data-related-blog-list>
+            <li><a href="{{POST_URL:1}}">2026 검로드(Gumroad) 수수료와 한국 원화 실수령액 완전 계산표</a></li>
+            <li><a href="{{POST_URL:10}}">2026 디지털 상품 판매 플랫폼 5종 수수료·정산·자동화 비교</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="index.html">홈</a>
+        <a href="digital-platform-net.html">플랫폼 실수령액 비교</a>
+        <a href="korea-tax-threshold.html">3.3% · 간이과세 구간</a>
+        <a href="break-even-ad-calc.html">광고비 손익분기점</a>
+      </nav>
+      <p class="footer-note"><strong>솔로마진 계산기 (SoloMargin Calc)</strong> · 기준일 2026-12-27 · 모든 계산은 방문자의 브라우저에서만 실행되며 입력값을 서버로 전송하지 않습니다.</p>
+      <p class="footer-note">본 사이트의 계산 결과는 일반 참고 정보이며 세무·법률 자문이 아닙니다. © 2026 SoloMargin Calc</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/digital-platform-net.js"></script>
+</body>
+</html>
